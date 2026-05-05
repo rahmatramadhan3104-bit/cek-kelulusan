@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel - Sistem Kelulusan</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- LOGIN PAGE -->
+  <div id="loginPage" class="login-bg">
+    <div class="login-card">
+      <h2>Login Admin</h2>
+      <input type="text" id="loginUser" placeholder="Username" value="admin"/>
+      <input type="password" id="loginPass" placeholder="Password"/>
+      <p id="loginError" class="login-error"></p>
+      <button onclick="doLogin()">Masuk</button>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL PAGE -->
+  <div id="adminPage" class="hidden">
+    <header class="admin-header">
+      <h2>Admin Panel</h2>
+      <button class="logout-btn" onclick="doLogout()">Logout</button>
+    </header>
+
+    <div class="admin-body">
+
+      <h3 class="form-title">Input Data Mahasiswa</h3>
+
+      <div class="input-form">
+        <input type="text" id="inputNIM" placeholder="NIM"/>
+        <input type="text" id="inputNama" placeholder="Nama"/>
+        <input type="text" id="inputProdi" placeholder="Prodi"/>
+        <input type="number" step="1" min="0" max="100" id="inputNilai" placeholder="Nilai (0-100, contoh: 85)"/>
+        <div class="form-buttons">
+          <button class="btn-tambah" onclick="tambahMahasiswa()">Tambah</button>
+          <button class="btn-export" onclick="exportExcel()">Export</button>
+        </div>
+      </div>
+
+      <h3 class="form-title">Data Mahasiswa</h3>
+
+      <div class="table-wrap">
+        <table id="adminTable">
+          <thead>
+            <tr>
+              <th>NIM</th>
+              <th>Nama</th>
+              <th>Prodi</th>
+              <th>Nilai</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody">
+          </tbody>
+        </table>
+        <div class="empty-admin" id="emptyAdmin">Belum ada data mahasiswa.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

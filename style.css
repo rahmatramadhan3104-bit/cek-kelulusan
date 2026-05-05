@@ -1,0 +1,553 @@
+/* ===========================
+   GLOBAL
+=========================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f0f2f8;
+  min-height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===========================
+   MAIN HEADER
+=========================== */
+.main-header {
+  background: linear-gradient(135deg, #6c3fc5 0%, #7b2fbe 40%, #5b4fcf 100%);
+  padding: 22px 40px;
+  color: white;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.logo-wrap {
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-radius: 50%;
+}
+
+.logo-wrap:hover {
+  transform: scale(1.10);
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.35);
+}
+
+.logo-circle {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.18);
+  border: 3px solid rgba(255,255,255,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-text h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.header-text p {
+  font-size: 0.875rem;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+
+/* ===========================
+   MAIN CONTENT
+=========================== */
+.main-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+}
+
+/* ===========================
+   SEARCH SECTION
+=========================== */
+.search-section {
+  background: white;
+  border-radius: 16px;
+  padding: 28px 30px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px 18px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 30px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s;
+  color: #444;
+}
+
+.search-box input:focus {
+  border-color: #7b2fbe;
+}
+
+.search-box button {
+  padding: 12px 28px;
+  background: #7b2fbe;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.search-box button:hover {
+  background: #6322a8;
+  transform: scale(1.03);
+}
+
+/* ===========================
+   STATS SECTION
+=========================== */
+.stats-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+}
+
+.stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon.blue  { background: #4a90e2; }
+.stat-icon.green { background: #27ae60; }
+.stat-icon.red   { background: #e74c3c; }
+
+.stat-num {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #222;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: #888;
+  margin-top: 3px;
+}
+
+/* ===========================
+   STUDENT LIST
+=========================== */
+.student-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty-state {
+  background: white;
+  border-radius: 14px;
+  padding: 36px;
+  text-align: center;
+  color: #aaa;
+  font-size: 0.9rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+/* STUDENT CARD */
+.student-card {
+  background: white;
+  border-radius: 14px;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  border-left: 5px solid #ccc;
+  transition: transform 0.15s;
+}
+
+.student-card:hover {
+  transform: translateY(-2px);
+}
+
+.student-card.lulus    { border-left-color: #27ae60; }
+.student-card.tidak    { border-left-color: #e74c3c; }
+.student-card.unknown  { border-left-color: #f0a500; }
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7b2fbe, #5b4fcf);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.student-info {
+  flex: 1;
+}
+
+.student-info .name {
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: #222;
+  margin-bottom: 3px;
+}
+
+.student-info .detail {
+  font-size: 0.8rem;
+  color: #666;
+  line-height: 1.7;
+}
+
+.student-info .detail span {
+  font-weight: 600;
+  color: #444;
+}
+
+.status-badge {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.badge-lulus   { background: #e8f8ef; color: #1a7a42; border: 1.5px solid #27ae60; }
+.badge-tidak   { background: #fdecea; color: #b71c1c; border: 1.5px solid #e74c3c; }
+.badge-unknown { background: #fff8e1; color: #b06a00; border: 1.5px solid #f0a500; }
+
+/* ===========================
+   FOOTER
+=========================== */
+.main-footer {
+  background: #1a1a2e;
+  color: #aaa;
+  text-align: center;
+  padding: 18px;
+  font-size: 0.82rem;
+}
+
+/* ===========================
+   LOGIN PAGE
+=========================== */
+.login-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #6c3fc5 0%, #4e8fa0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  background: white;
+  border-radius: 16px;
+  padding: 36px 40px 32px;
+  width: 380px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-card h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 6px;
+}
+
+.login-card input {
+  padding: 12px 16px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.login-card input:focus {
+  border-color: #7b2fbe;
+}
+
+.login-card button {
+  padding: 12px;
+  background: #7b2fbe;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  width: 110px;
+}
+
+.login-card button:hover {
+  background: #6322a8;
+}
+
+.login-error {
+  color: #e74c3c;
+  font-size: 0.82rem;
+  min-height: 16px;
+}
+
+/* ===========================
+   ADMIN PANEL
+=========================== */
+.admin-header {
+  background: linear-gradient(90deg, #4a2882 0%, #3d6e80 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  color: white;
+}
+
+.admin-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.logout-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.logout-btn:hover {
+  background: #c0392b;
+}
+
+.admin-body {
+  padding: 28px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.form-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #eee;
+  margin-bottom: 14px;
+}
+
+.input-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.input-form input {
+  padding: 13px 18px;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  background: rgba(255,255,255,0.92);
+  outline: none;
+  transition: border-color 0.2s;
+  color: #333;
+}
+
+.input-form input:focus {
+  border-color: #7b2fbe;
+  background: white;
+}
+
+.form-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-tambah {
+  padding: 11px 26px;
+  background: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-tambah:hover { background: #1e8449; }
+
+.btn-export {
+  padding: 11px 26px;
+  background: #2980b9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-export:hover { background: #2065a0; }
+
+/* TABLE */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#adminTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+#adminTable thead tr {
+  background: #6a1daa;
+  color: white;
+}
+
+#adminTable th {
+  padding: 14px 16px;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+#adminTable tbody tr {
+  background: rgba(255,255,255,0.12);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  transition: background 0.15s;
+}
+
+#adminTable tbody tr:hover {
+  background: rgba(255,255,255,0.22);
+}
+
+#adminTable td {
+  padding: 12px 16px;
+  text-align: center;
+  color: #f0f0f0;
+}
+
+.btn-delete {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-delete:hover { background: #c0392b; }
+
+.empty-admin {
+  text-align: center;
+  padding: 28px;
+  color: #ccc;
+  font-size: 0.88rem;
+  background: rgba(255,255,255,0.07);
+}
+
+/* STATUS BADGES IN TABLE */
+.tbl-lulus   { color: #2ecc71; font-weight: 600; }
+.tbl-tidak   { color: #e74c3c; font-weight: 600; }
+.tbl-unknown { color: #f39c12; font-weight: 600; }
+
+/* Admin body background gradient */
+#adminPage {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #4a2882 0%, #3d6e80 100%);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 600px) {
+  .stats-section {
+    grid-template-columns: 1fr;
+  }
+
+  .main-header {
+    padding: 18px 20px;
+  }
+
+  .header-text h1 {
+    font-size: 1.2rem;
+  }
+
+  .logo-circle {
+    width: 54px;
+    height: 54px;
+  }
+}
